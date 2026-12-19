@@ -1,0 +1,10 @@
+streamlit>=1.50
+pandas>=2.2
+numpy>=1.26,<3
+# Must match the version used in Google Colab when the models were trained:
+scikit-learn==1.6.1
+joblib==1.6.0
+# Only needed for `python -m pytest`
+pytest>=8
+
+plotly>=5.24

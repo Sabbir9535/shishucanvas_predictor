@@ -1,0 +1,12 @@
+{
+  "stage": "stage3_checkout",
+  "fitted_on": "out-of-fold scores of training-split checkout sessions",
+  "n_fit": 785,
+  "n_test_checkout_sessions": 199,
+  "test_actual_purchase_rate": 0.4371859296482412,
+  "test_mean_raw": 0.7506866570177895,
+  "test_mean_calibrated": 0.43271960812523713,
+  "test_brier_raw": 0.2545896104256254,
+  "test_brier_calibrated": 0.15956108581995207,
+  "test_roc_auc_within_checkout": 0.8115763546798029
+}

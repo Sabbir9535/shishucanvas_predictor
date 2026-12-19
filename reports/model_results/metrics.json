@@ -1,0 +1,74 @@
+{
+  "stage1_browse": {
+    "selected_model": "HistGradientBoosting",
+    "selection_rule": "highest 5-fold CV PR-AUC on the training set (test labels not used)",
+    "when_used": "visitor is browsing (no cart yet)",
+    "test_metrics": {
+      "accuracy": 0.97825,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.7848080815201907,
+      "pr_auc": 0.10423536785895521,
+      "brier": 0.02041353801402086,
+      "confusion_matrix": [
+        [
+          3913,
+          0
+        ],
+        [
+          87,
+          0
+        ]
+      ]
+    }
+  },
+  "stage2_cart": {
+    "selected_model": "HistGradientBoosting",
+    "selection_rule": "highest 5-fold CV PR-AUC on the training set (test labels not used)",
+    "when_used": "visitor has used the cart",
+    "test_metrics": {
+      "accuracy": 0.978,
+      "precision": 0.42857142857142855,
+      "recall": 0.034482758620689655,
+      "f1": 0.06382978723404255,
+      "roc_auc": 0.9654731795870528,
+      "pr_auc": 0.2960859735610825,
+      "brier": 0.017096849580203063,
+      "confusion_matrix": [
+        [
+          3909,
+          4
+        ],
+        [
+          84,
+          3
+        ]
+      ]
+    }
+  },
+  "stage3_checkout": {
+    "selected_model": "RandomForest",
+    "selection_rule": "highest 5-fold CV PR-AUC on the training set (test labels not used)",
+    "when_used": "visitor has started checkout",
+    "test_metrics": {
+      "accuracy": 0.98825,
+      "precision": 0.6492537313432836,
+      "recall": 1.0,
+      "f1": 0.7873303167420814,
+      "roc_auc": 0.9946068366276866,
+      "pr_auc": 0.6903176313794771,
+      "brier": 0.012668084662256874,
+      "confusion_matrix": [
+        [
+          3866,
+          47
+        ],
+        [
+          0,
+          87
+        ]
+      ]
+    }
+  }
+}

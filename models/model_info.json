@@ -1,0 +1,263 @@
+{
+  "dataset_file": "shishucanvas-dataset.csv",
+  "data_origin": "SIMULATED sessions (not real ShishuCanvas visitor data)",
+  "target": "purchase",
+  "positive_rate": 0.02175,
+  "n_rows": 20000,
+  "random_state": 42,
+  "test_size": 0.2,
+  "derived_features": {
+    "browse_duration_seconds": "session_duration_seconds - checkout_duration_seconds"
+  },
+  "stages": {
+    "stage1_browse": {
+      "model_file": "stage1_browse.joblib",
+      "model": "HistGradientBoosting",
+      "when_used": "visitor is browsing (no cart yet)",
+      "numeric_features": [
+        "hour_of_day",
+        "is_weekend",
+        "visit_number",
+        "days_since_last_visit",
+        "is_returning_visitor",
+        "product_page_views",
+        "category_page_views",
+        "informational_page_views",
+        "unique_product_views",
+        "total_page_views",
+        "viewed_hero_product",
+        "product_page_duration_seconds",
+        "avg_seconds_per_page",
+        "scroll_depth_max_pct",
+        "browse_duration_seconds"
+      ],
+      "categorical_features": [
+        "traffic_source",
+        "device_type",
+        "operating_system",
+        "browser",
+        "region",
+        "day_of_week"
+      ],
+      "categories": {
+        "traffic_source": [
+          "direct",
+          "facebook_organic",
+          "google_organic",
+          "instagram",
+          "meta_ads",
+          "other"
+        ],
+        "device_type": [
+          "desktop",
+          "mobile",
+          "tablet"
+        ],
+        "operating_system": [
+          "Android",
+          "Windows",
+          "iOS",
+          "macOS"
+        ],
+        "browser": [
+          "Chrome",
+          "Facebook_InApp",
+          "Other",
+          "Safari",
+          "Samsung_Internet"
+        ],
+        "region": [
+          "Barishal",
+          "Chattogram",
+          "Dhaka",
+          "Khulna",
+          "Mymensingh",
+          "Rajshahi",
+          "Rangpur",
+          "Sylhet"
+        ],
+        "day_of_week": [
+          "Friday",
+          "Monday",
+          "Saturday",
+          "Sunday",
+          "Thursday",
+          "Tuesday",
+          "Wednesday"
+        ]
+      }
+    },
+    "stage2_cart": {
+      "model_file": "stage2_cart.joblib",
+      "model": "HistGradientBoosting",
+      "when_used": "visitor has used the cart",
+      "numeric_features": [
+        "hour_of_day",
+        "is_weekend",
+        "visit_number",
+        "days_since_last_visit",
+        "is_returning_visitor",
+        "product_page_views",
+        "category_page_views",
+        "informational_page_views",
+        "unique_product_views",
+        "total_page_views",
+        "viewed_hero_product",
+        "product_page_duration_seconds",
+        "avg_seconds_per_page",
+        "scroll_depth_max_pct",
+        "browse_duration_seconds",
+        "add_to_cart_count",
+        "remove_from_cart_count",
+        "cart_item_count",
+        "cart_value_bdt"
+      ],
+      "categorical_features": [
+        "traffic_source",
+        "device_type",
+        "operating_system",
+        "browser",
+        "region",
+        "day_of_week"
+      ],
+      "categories": {
+        "traffic_source": [
+          "direct",
+          "facebook_organic",
+          "google_organic",
+          "instagram",
+          "meta_ads",
+          "other"
+        ],
+        "device_type": [
+          "desktop",
+          "mobile",
+          "tablet"
+        ],
+        "operating_system": [
+          "Android",
+          "Windows",
+          "iOS",
+          "macOS"
+        ],
+        "browser": [
+          "Chrome",
+          "Facebook_InApp",
+          "Other",
+          "Safari",
+          "Samsung_Internet"
+        ],
+        "region": [
+          "Barishal",
+          "Chattogram",
+          "Dhaka",
+          "Khulna",
+          "Mymensingh",
+          "Rajshahi",
+          "Rangpur",
+          "Sylhet"
+        ],
+        "day_of_week": [
+          "Friday",
+          "Monday",
+          "Saturday",
+          "Sunday",
+          "Thursday",
+          "Tuesday",
+          "Wednesday"
+        ]
+      }
+    },
+    "stage3_checkout": {
+      "model_file": "stage3_checkout.joblib",
+      "model": "RandomForest",
+      "when_used": "visitor has started checkout",
+      "numeric_features": [
+        "hour_of_day",
+        "is_weekend",
+        "visit_number",
+        "days_since_last_visit",
+        "is_returning_visitor",
+        "product_page_views",
+        "category_page_views",
+        "informational_page_views",
+        "unique_product_views",
+        "total_page_views",
+        "viewed_hero_product",
+        "product_page_duration_seconds",
+        "avg_seconds_per_page",
+        "scroll_depth_max_pct",
+        "browse_duration_seconds",
+        "add_to_cart_count",
+        "remove_from_cart_count",
+        "cart_item_count",
+        "cart_value_bdt",
+        "checkout_started",
+        "checkout_step_count",
+        "checkout_duration_seconds"
+      ],
+      "categorical_features": [
+        "traffic_source",
+        "device_type",
+        "operating_system",
+        "browser",
+        "region",
+        "day_of_week",
+        "shipping_area"
+      ],
+      "categories": {
+        "traffic_source": [
+          "direct",
+          "facebook_organic",
+          "google_organic",
+          "instagram",
+          "meta_ads",
+          "other"
+        ],
+        "device_type": [
+          "desktop",
+          "mobile",
+          "tablet"
+        ],
+        "operating_system": [
+          "Android",
+          "Windows",
+          "iOS",
+          "macOS"
+        ],
+        "browser": [
+          "Chrome",
+          "Facebook_InApp",
+          "Other",
+          "Safari",
+          "Samsung_Internet"
+        ],
+        "region": [
+          "Barishal",
+          "Chattogram",
+          "Dhaka",
+          "Khulna",
+          "Mymensingh",
+          "Rajshahi",
+          "Rangpur",
+          "Sylhet"
+        ],
+        "day_of_week": [
+          "Friday",
+          "Monday",
+          "Saturday",
+          "Sunday",
+          "Thursday",
+          "Tuesday",
+          "Wednesday"
+        ],
+        "shipping_area": [
+          "dhaka",
+          "none",
+          "outside_dhaka"
+        ]
+      }
+    }
+  },
+  "trained_at_utc": "2026-12-06T09:38:29+00:00"
+}
